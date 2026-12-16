@@ -7,6 +7,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const [projects, products] = await Promise.all([getAllProjects(), getProducts()]);
 
+  // Prefer the content's real last-edited time from Sanity; fall back to the
+  // build time when a doc has none (e.g. local sample data).
+  const lastEdited = (doc: Record<string, unknown>) =>
+    typeof doc._updatedAt === "string" ? new Date(doc._updatedAt) : now;
+
   // Home first (highest priority), then key sections, then detail pages.
   const staticPaths: { path: string; priority: number }[] = [
     { path: "", priority: 1 },
@@ -26,13 +31,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...projects.map((p) => ({
       url: `${base}/projects/${p.slug}`,
-      lastModified: now,
+      lastModified: lastEdited(p),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...products.map((p) => ({
       url: `${base}/products/${p.slug}`,
-      lastModified: now,
+      lastModified: lastEdited(p),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

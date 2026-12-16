@@ -19,9 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
   // A custom OG image from Sanity overrides the auto-generated card.
   const images = settings.ogImage ? [{ url: ogImage(settings.ogImage)!, width: 1200, height: 630 }] : undefined;
 
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel to the token from Google
+  // Search Console ("HTML tag" method) to emit the verification <meta> tag.
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
   return {
     metadataBase: new URL(SITE.url),
     title: { default: title, template: `%s · ${SITE.name}` },
+    ...(googleVerification ? { verification: { google: googleVerification } } : {}),
     description,
     keywords: [...keywords],
     applicationName: SITE.name,

@@ -4,7 +4,9 @@
 
 export const SITE = {
   name: "LEDs Concept",
-  url: "https://www.ledsconcept.com",
+  // Canonical host is the apex (non-www) domain configured on Vercel. Every
+  // canonical tag, OG URL, sitemap entry and robots reference derives from this.
+  url: "https://ledsconcept.com",
   // Default tagline mirrors the Sanity `siteSettings.tagline`.
   tagline: "The world of lights is limitless",
   description:

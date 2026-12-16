@@ -31,7 +31,7 @@ export const queries = {
     "image": heroImage.asset->url
   }`,
   allProjects: `*[_type == "project"]|order(year desc){
-    _id, title, "slug": slug.current, year, location,
+    _id, _updatedAt, title, "slug": slug.current, year, location,
     "sector": sector->name, "sectorSlug": sector->slug.current,
     "image": heroImage.asset->url
   }`,
@@ -43,7 +43,7 @@ export const queries = {
   }`,
   sectors: `*[_type == "sector"]|order(name asc){ _id, name, "slug": slug.current, description, "image": image.asset->url }`,
   products: `*[_type == "product"]|order(title asc){
-    _id, title, "slug": slug.current, shortDesc, metaDescription, "image": images[0].asset->url,
+    _id, _updatedAt, title, "slug": slug.current, shortDesc, metaDescription, "image": images[0].asset->url,
     "category": category->name, "categorySlug": category->slug.current
   }`,
   productCategories: `*[_type == "category"]|order(name asc){ _id, name, "slug": slug.current }`,
