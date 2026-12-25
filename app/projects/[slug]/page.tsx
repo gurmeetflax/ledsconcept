@@ -151,7 +151,13 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
 
       {!!p.gallery?.length && (
         <div className="container-page pb-16">
-          <LightboxGrid items={p.gallery} layout="grid" />
+          <LightboxGrid
+            items={p.gallery.map((src, i) => ({
+              src,
+              alt: `${p.title} — ${p.sector} LED lighting in ${p.location}, photo ${i + 1}`,
+            }))}
+            layout="grid"
+          />
         </div>
       )}
 

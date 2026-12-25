@@ -10,7 +10,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected LED lighting projects by LEDs Concept — pixel-mapped nightclubs, architectural facades and event installations across India.",
+    "Selected LED lighting projects by LEDs Concept — pixel-mapped LED ceilings and Madrix-programmed nightclubs, bars and lounges across India.",
   alternates: { canonical: "/projects" },
   openGraph: { url: "/projects", title: "Projects · LEDs Concept" },
 };

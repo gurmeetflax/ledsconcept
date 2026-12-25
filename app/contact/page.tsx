@@ -7,7 +7,7 @@ import { BUSINESS } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with LEDs Concept for LED lighting design, supply and installation. Request a quote for your nightclub, venue, home theatre or architectural project.",
+    "Get in touch with LEDs Concept for LED lighting design, supply and installation. Request a quote for your nightclub, bar, lounge or venue.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact", title: "Contact · LEDs Concept" },
 };

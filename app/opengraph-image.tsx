@@ -44,7 +44,7 @@ export default function OpengraphImage() {
             <span>is limitless</span>
           </div>
           <div style={{ fontSize: 30, color: "rgba(255,255,255,0.72)", maxWidth: 900 }}>
-            Pixel-mapped LED for nightclubs, architecture & home theatres — Madrix-licensed.
+            Pixel-mapped LED for nightclubs, bars & lounges — Madrix-licensed.
           </div>
         </div>
 
