@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { INDIA_OUTLINE, type FootprintCity } from "@/lib/footprint";
+
+// Link target for a city: its newest project's detail page, or null for a
+// coverage-only city (no project doc, so nowhere to go).
+const cityHref = (c: FootprintCity): string | null =>
+  c.projects[0]?.slug ? `/projects/${c.projects[0].slug}` : null;
 
 const K = Math.cos((22 * Math.PI) / 180);
 const SCALE = 19;
@@ -9,6 +15,7 @@ const PAD = 34;
 
 export function IndiaFootprint({ cities }: { cities: FootprintCity[] }) {
   const [active, setActive] = useState<string | null>(null);
+  const router = useRouter();
 
   const geo = useMemo(() => {
     const proj = (lon: number, lat: number): [number, number] => [lon * K, -lat];
@@ -101,12 +108,16 @@ export function IndiaFootprint({ cities }: { cities: FootprintCity[] }) {
 
           {geo.pins.map((p) => {
             const on = active === p.city;
+            const href = cityHref(p);
             return (
               <g
                 key={p.city}
                 onMouseEnter={() => setActive(p.city)}
                 onMouseLeave={() => setActive(null)}
-                style={{ cursor: "pointer" }}
+                onClick={href ? () => router.push(href) : undefined}
+                role={href ? "link" : undefined}
+                aria-label={href ? `${p.city} — view project` : undefined}
+                style={{ cursor: href ? "pointer" : "default" }}
               >
                 <circle
                   cx={p.x}
@@ -148,15 +159,18 @@ export function IndiaFootprint({ cities }: { cities: FootprintCity[] }) {
           {sorted.map((c) => {
             const on = active === c.city;
             const has = c.projects.length > 0;
+            const href = cityHref(c);
             return (
               <button
                 key={c.city}
                 type="button"
                 onMouseEnter={() => setActive(c.city)}
                 onMouseLeave={() => setActive(null)}
+                onClick={href ? () => router.push(href) : undefined}
+                aria-label={href ? `${c.city} — view project` : undefined}
                 className={`flex w-full items-start gap-3 border-t border-white/10 px-5 py-3 text-left transition ${
-                  on ? "bg-cyan-400/[0.06]" : "hover:bg-white/[0.03]"
-                }`}
+                  href ? "cursor-pointer" : "cursor-default"
+                } ${on ? "bg-cyan-400/[0.06]" : "hover:bg-white/[0.03]"}`}
               >
                 <span
                   className={`mt-1.5 size-2.5 flex-none rounded-full ${

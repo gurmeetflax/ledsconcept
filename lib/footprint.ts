@@ -2,7 +2,7 @@
 // Cities are derived from Sanity project locations, merged with additional
 // coverage cities where work has been done but no project doc exists yet.
 
-export type FootprintProject = { title: string; year?: number };
+export type FootprintProject = { title: string; year?: number; slug?: string };
 export type FootprintCity = {
   city: string;
   lon: number;
@@ -88,7 +88,7 @@ const title = (s: string) => s.replace(/\b\w/g, (m) => m.toUpperCase());
 
 /** Build the merged, positioned city list from projects + coverage cities. */
 export function buildFootprintCities(
-  projects: { title?: string; location?: string; year?: number }[],
+  projects: { title?: string; location?: string; year?: number; slug?: string }[],
 ): FootprintCity[] {
   const byCity = new Map<string, FootprintCity>();
 
@@ -107,7 +107,7 @@ export function buildFootprintCities(
   for (const p of projects) {
     if (!p.location || !p.title) continue;
     const c = ensure(p.location);
-    if (c) c.projects.push({ title: p.title, year: p.year });
+    if (c) c.projects.push({ title: p.title, year: p.year, slug: p.slug });
   }
   for (const name of COVERAGE_CITIES) ensure(name);
 
